@@ -477,5 +477,23 @@ requestAnimationFrame(draw);
   new MutationObserver(m => m.forEach(r => r.addedNodes.forEach(watch))).observe(wall, { childList: true });
 })();
 </script>
+<div id="musicHint" aria-hidden="true">Tap to play music<span>↓</span></div>
+<style>
+  #musicHint{position:fixed;right:18px;bottom:72px;z-index:7;text-align:center;
+    color:#ffe6b8;font:1.1rem Kalam,cursive;text-shadow:0 2px 8px #000;
+    pointer-events:none;animation:bob 1.2s ease-in-out infinite}
+  #musicHint span{display:block;font-size:2.2rem;line-height:1}
+  #musicHint[hidden]{display:none}
+  @keyframes bob{50%{transform:translateY(8px)}}
+</style>
+<script>
+  (() => {
+    const button = document.getElementById("music");
+    const hint = document.getElementById("musicHint");
+    const check = () => hint.hidden = button.textContent === "Pause music";
+    new MutationObserver(check).observe(button, { childList: true });
+    check();
+  })();
+</script>
 </body>
 </html>
